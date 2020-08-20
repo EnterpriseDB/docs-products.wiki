@@ -45,3 +45,28 @@ The system expects our file sets to be in a particular format, for example:
 Therefore, you will need to create a folder structure such as `product_name/12/`
 
 Once all document sets are nested under their version numbers and product name, you can move them to `docs/` at the root of the project.
+
+## Testing
+
+Ensure that your development environment is running, then navigate to `http://localhost:8000/product_name/ver` in the browser.
+
+If you encounter a 404, it's likely that a valid `index.mdx` is missing from your document set. A valid `index.mdx` should look like this:
+
+```
+---
+navTitle: Ark Platform
+title: EDB Postgres Ark Platform
+---
+
+EDB Ark automatically provisions EDB Postgres ...
+```
+
+If there are HTML tags in the Frontmatter, remove them, save and reload the page.
+
+## Optimising the reading experience
+
+The majority of source content contains blank title pages, and introduction section and a conclusion. As our medium is the web, we need to remove superfluous and low value content. Presenting users with pages with nothing more than a title is sub optimal.
+
+* If a document set's `index.mdx` is merely a title, delete it and rename the next adjacent file (usually `_introduction.mdx`)
+* The `navTitle:` Frontmatter value is important. This is how the document is named in the left hand navigation. We want titles to be descriptive and to the point as well as being easy to scan.
+* Preprending "EDB Postgres" to every document title is suboptimal. It makes the titles run long and makes it harder for users to scan.
