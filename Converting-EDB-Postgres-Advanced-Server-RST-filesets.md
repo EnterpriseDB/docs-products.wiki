@@ -81,4 +81,4 @@ Fix italics appearing between instances of the product name
 
 `index.mdx` is often blank, removing it and making the next sequential document is more valuable
 
-`10_epas_guide` is a complicated structure.
+`10_epas_guide` is a complicated structure. Moving the index of the introduction section to root made the most sense.
